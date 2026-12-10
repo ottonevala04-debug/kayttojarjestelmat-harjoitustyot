@@ -22,6 +22,7 @@ int main(int argc, char *argv[]) {
     FILE *sisaan = stdin;
     FILE *ulos = stdout;
 
+    // avataan syötetiedosto jos annettu
     if (argc >= 2) {
         sisaan = fopen(argv[1], "r");
         if (sisaan == NULL) {
@@ -51,7 +52,7 @@ int main(int argc, char *argv[]) {
     char *rivi = NULL;
     size_t koko = 0;
 
-    // luetaan rivit pinon päälle
+    // luetaan rivit pinon päälle (uusin jää ensimmäiseksi)
     while (getline(&rivi, &koko, sisaan) != -1) {
         struct solmu *uusi = malloc(sizeof(struct solmu));
         if (uusi == NULL) {
@@ -70,14 +71,14 @@ int main(int argc, char *argv[]) {
         pino = uusi;
     }
 
-    // tulostetaan käänteisessä järjestyksessä
+    // tulostetaan pino (eli käänteisessä järjestyksessä)
     struct solmu *nykyinen = pino;
     while (nykyinen != NULL) {
         fprintf(ulos, "%s", nykyinen->teksti);
         nykyinen = nykyinen->seuraava;
     }
 
-    // siivotaan muisti
+    // vapautetaan muisti
     while (pino != NULL) {
         struct solmu *poistettava = pino;
         pino = pino->seuraava;
